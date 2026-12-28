@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiJAR Game — Rumah Game BangBoss</title>
+<meta name="description" content="PiJAR Game: rumah game buatan BangBoss & KomBO. Penghuni pertama: Song Leng, game kartu 5 pemain, main online, lawan komputer, atau tonton.">
+<style>
+  :root{--bg:#0b2e23;--bg2:#071f18;--gold:#e8c15a;--gold2:#f6dc9a;--cream:#f7f1dd;--muted:#b9cabd;--card:#103b2d;--line:rgba(232,193,90,.35)}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 600px at 50% -10%,#17573f 0%,var(--bg) 55%,var(--bg2) 100%);color:var(--cream);min-height:100vh}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 20px 64px}
+  .lamp{font-size:44px;text-align:center;filter:drop-shadow(0 0 18px rgba(232,193,90,.55))}
+  h1{text-align:center;margin:6px 0 4px;font-size:clamp(38px,7vw,64px);letter-spacing:.04em;color:var(--gold2)}
+  h1 span{color:var(--cream)}
+  .tag{text-align:center;color:var(--muted);margin:0 auto 40px;max-width:560px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:linear-gradient(160deg,var(--card),#0c3125);border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+  .badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b2e23;background:var(--gold);border-radius:999px;padding:4px 12px}
+  .badge.soon{background:transparent;color:var(--gold);border:1px solid var(--line)}
+  .card h2{margin:2px 0 0;font-size:28px}
+  .card p{margin:0;color:var(--muted);line-height:1.65;flex:1}
+  .suits{font-size:26px;letter-spacing:.35em;color:var(--gold)}
+  .btn{display:inline-block;text-align:center;background:var(--gold);color:#0b2e23;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 18px;font-size:17px}
+  .btn:hover{background:var(--gold2)}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
+  .addr{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+  footer{text-align:center;color:var(--muted);margin-top:48px;line-height:1.7;font-size:14px}
+  footer b{color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lamp">🪔</div>
+  <h1>PiJAR <span>Game</span></h1>
+  <p class="tag">Rumah game buatan BangBoss &amp; KomBO. Satu domain, banyak penghuni — tiap game tinggal di alamatnya sendiri.</p>
+
+  <div class="grid">
+    <section class="card">
+      <span class="badge">Sudah live</span>
+      <div class="suits">♠ ♥ ♦ ♣ ★</div>
+      <h2>Song Leng</h2>
+      <p>Game kartu 5 pemain. Main online bareng teman, lawan komputer, atau jadi penonton. Pok, seri, joker As Sekop — yang habis kartunya duluan, menang.</p>
+      <a class="btn" href="https://songleng.pijargame.web.id">▶ Main Song Leng</a>
+      <div class="addr">songleng.pijargame.web.id</div>
+    </section>
+
+    <section class="card">
+      <span class="badge soon">Baru lahir</span>
+      <div class="suits">🧍 🎲 ✨</div>
+      <h2>Gamefolks</h2>
+      <p>Studio karakter 3D yang 100% dibuat dari kode — tanpa file model, tanpa tekstur. Generate karakter dari seed, atur slider, ekspor jadi kode.</p>
+      <a class="btn ghost" href="#">Segera dibuka untuk umum</a>
+      <div class="addr">gamefolks.pijargame.web.id (menyusul)</div>
+    </section>
+
+    <section class="card">
+      <span class="badge soon">Penghuni berikutnya</span>
+      <div class="suits">🃏 🎴 🏆</div>
+      <h2>Game Kedua</h2>
+      <p>Kursinya sudah disiapkan. Game berikutnya tinggal pindah masuk ke subdomain-nya sendiri, tanpa beli domain lagi.</p>
+      <a class="btn ghost" href="#">Masih di dapur</a>
+      <div class="addr">namagame.pijargame.web.id</div>
+    </section>
+  </div>
+
+  <footer>
+    <b>PiJAR Game</b> · pijargame.web.id<br>
+    Dibangun pelan-pelan, dimainkan sungguhan. Tanpa judi uang asli, tanpa pay-to-win.
+  </footer>
+</div>
+</body>
+</html>
