@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song Leng — Game Kartu 5 Pemain | PiJAR Game</title>
+<meta name="description" content="Song Leng adalah game kartu lima pemain dari PiJAR Game. Main online bareng teman, lawan komputer, atau jadi penonton. Pok, seri, sambung, dan joker As Sekop.">
+<meta property="og:title" content="Song Leng — Game Kartu 5 Pemain">
+<meta property="og:description" content="Habiskan kartumu duluan. Main online, lawan komputer, atau tonton meja teman.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="http://pijargame.web.id/song-leng/">
+<meta property="og:image" content="http://pijargame.web.id/assets/song-leng.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🃏</text></svg>">
+<style>
+:root{--bg:#071f18;--bg2:#0b2e23;--panel:#103b2d;--panel2:#0c3125;--gold:#e8c15a;--gold2:#f6dc9a;--cream:#f7f1dd;--muted:#b9cabd;--line:rgba(232,193,90,.32);--shadow:0 24px 70px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 620px at 50% -10%,#17573f 0%,var(--bg2) 52%,var(--bg) 100%);color:var(--cream);line-height:1.65}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:10;background:rgba(7,31,24,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;text-decoration:none;font-size:20px}.brand span{color:var(--gold)}nav{display:flex;gap:22px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-weight:650}nav a:hover{color:var(--gold2)}nav .play{background:var(--gold);color:#0b2e23;padding:10px 16px;border-radius:999px}
+.hero{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:center;padding:76px 0 58px}.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:13px}h1{font-size:clamp(54px,8vw,96px);line-height:.98;margin:14px 0}h1 span{color:var(--gold2)}.lead{font-size:21px;color:var(--muted);max-width:620px}.suits{font-size:30px;letter-spacing:.35em;color:var(--gold)}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#0b2e23;font-weight:900;text-decoration:none;border:1px solid var(--gold);border-radius:14px;padding:15px 22px;cursor:pointer;font-size:16px}.btn:hover{background:var(--gold2)}.btn.ghost{background:transparent;color:var(--gold2);border-color:var(--line)}.shot{border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#061711}.shot img{width:100%;display:block}.caption{color:var(--muted);font-size:14px;text-align:center;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{border:1px solid var(--line);background:rgba(16,59,45,.72);border-radius:18px;padding:20px;text-align:center}.stat b{display:block;font-size:32px;color:var(--gold2);line-height:1}.stat span{color:var(--muted);font-size:14px}
+section{padding:62px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.head h2{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:6px 0}.head p{color:var(--muted);max-width:560px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:28px}.card .icon{font-size:36px}.card h3{font-size:25px;margin:14px 0 8px}.card p,.card li{color:var(--muted)}.card ul{padding-left:20px}.tag{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{border-top:2px solid var(--gold);padding-top:20px}.step b{color:var(--gold);letter-spacing:.12em}.step h3{margin:10px 0 6px;font-size:22px}.step p{color:var(--muted);margin:0}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rule{background:rgba(16,59,45,.72);border:1px solid var(--line);border-radius:22px;padding:28px}.rule h3{font-size:26px;margin:0 0 12px}.rule ul{margin:0;padding-left:20px;color:var(--muted)}.rule li{margin:8px 0}.example{font-size:22px;color:var(--gold2);font-weight:800;letter-spacing:.04em}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.gallery figure{margin:0}.gallery img{width:100%;height:100%;min-height:340px;object-fit:cover;border-radius:24px;border:1px solid var(--line);display:block}.gallery figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+details{background:rgba(16,59,45,.72);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:12px}summary{cursor:pointer;font-weight:850;font-size:18px}details p{color:var(--muted);margin-bottom:0}
+.cta{text-align:center;padding:78px 0}.cta h2{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:10px auto 16px;max-width:850px}.cta p{color:var(--muted);max-width:650px;margin:0 auto 30px}footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);text-align:center}footer b{color:var(--gold2)}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--gold);color:#0b2e23;font-weight:800;padding:12px 18px;border-radius:999px;transition:.25s;z-index:20}.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){nav a:not(.play){display:none}.hero,.rules,.gallery{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr 1fr}.head{display:block}}
+@media(max-width:560px){.stats,.grid,.grid2,.steps{grid-template-columns:1fr}.hero{padding-top:52px}.actions .btn{flex:1}.gallery img{min-height:240px}.eyebrow{font-size:11px;letter-spacing:.1em;line-height:1.5}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../">🪔 PiJAR <span>Game</span></a><nav aria-label="Navigasi Song Leng"><a href="#mode">Mode</a><a href="#cara-main">Cara Main</a><a href="#aturan">Aturan</a><a href="#faq">FAQ</a><a class="play" href="https://songleng.pijargame.web.id">Main sekarang</a></nav></div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">Live · Gratis dimainkan · Web & Android</div>
+    <h1>Song<br><span>Leng</span></h1>
+    <div class="suits" aria-hidden="true">♠ ♥ ♦ ♣ ★</div>
+    <p class="lead">Game kartu lima pemain tentang membaca meja, menyusun seri, menunggu pok, dan menghabiskan kartu lebih dulu.</p>
+    <div class="actions"><a class="btn" href="https://songleng.pijargame.web.id">▶ Main Song Leng</a><button class="btn ghost" type="button" data-copy="https://songleng.pijargame.web.id">Salin link main</button></div>
+    <p class="caption" style="text-align:left">Tanpa judi uang asli. Tanpa pay-to-win.</p>
+  </div>
+  <div><div class="shot"><img src="../assets/song-leng.jpg" alt="Meja permainan Song Leng dengan lima pemain, kelompok kartu, dan joker"></div><div class="caption">Screenshot asli permainan Song Leng.</div></div>
+</div>
+
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>5</b><span>pemain satu meja</span></div>
+  <div class="stat"><b>20</b><span>kartu tiap pemain</span></div>
+  <div class="stat"><b>3–10</b><span>ronde per pertandingan online</span></div>
+  <div class="stat"><b>4</b><span>tema meja</span></div>
+</div></div>
+
+<section id="mode"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">01 · Mode bermain</div><h2>Satu meja, tiga cara masuk</h2></div><p>Main serius bareng teman, latihan melawan komputer, atau duduk manis jadi penonton sambil membaca permainan.</p></div>
+  <div class="grid">
+    <article class="card"><div class="tag">Online</div><div class="icon">🌐</div><h3>Main bareng teman</h3><p>Buat ruang umum atau private, bagikan link undangan, lalu mulai setelah lima pemain siap.</p><ul><li>3–10 ronde</li><li>Chat dalam ruang</li><li>Rekap per ronde dan total</li></ul></article>
+    <article class="card"><div class="tag">Luring</div><div class="icon">🤖</div><h3>Lawan komputer</h3><p>Latihan membaca kartu dan aturan melawan empat komputer, tanpa menunggu meja penuh.</p><ul><li>Nama komputer bisa diganti</li><li>Petunjuk langkah tersedia</li><li>Cocok untuk belajar aturan</li></ul></article>
+    <article class="card"><div class="tag">Tonton</div><div class="icon">👀</div><h3>Jadi penonton</h3><p>Ikuti meja teman lewat link tonton tanpa mengambil kursi pemain.</p><ul><li>Lihat kelompok yang turun</li><li>Ikuti jalannya ronde</li><li>Belajar dari keputusan pemain</li></ul></article>
+  </div>
+</div></section>
+
+<section id="cara-main"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">02 · Cara main</div><h2>Dari lobby sampai Song</h2></div><p>Tidak ada ambil atau buang kartu. Setiap giliran hanya satu tindakan: buka kelompok baru, sambung ke meja, atau lewat.</p></div>
+  <div class="steps">
+    <article class="step"><b>LANGKAH 01</b><h3>Buat atau gabung ruang</h3><p>Pilih ruang umum untuk bertemu pemain lain, atau private untuk teman yang kamu undang.</p></article>
+    <article class="step"><b>LANGKAH 02</b><h3>Tekan Siap</h3><p>Permainan dimulai setelah lima pemain terhubung dan semuanya siap.</p></article>
+    <article class="step"><b>LANGKAH 03</b><h3>Turunkan dan sambung</h3><p>Buka seri atau pok, lalu sambung kelompok di meja pada giliran berikutnya.</p></article>
+    <article class="step"><b>LANGKAH 04</b><h3>Habiskan kartu</h3><p>Habis lewat sambungan menjadi LENG. Habis dengan kelompok menjadi SONG.</p></article>
+  </div>
+</div></section>
+
+<section id="aturan"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">03 · Aturan ringkas</div><h2>Seri, pok, dan joker</h2></div><p>Ini varian ringkas Leng yang dipakai Song Leng. Aturan lengkap dan petunjuk langkah tersedia di dalam permainan.</p></div>
+  <div class="rules">
+    <article class="rule"><h3>Seri</h3><div class="example">5♥ · 6♥ · 7♥</div><ul><li>3–5 kartu berurutan satu lambang sekali turun.</li><li>As bisa rendah atau tinggi: A-2-3 atau Q-K-A.</li><li>Sambung maksimal dua kartu berurutan di satu ujung.</li><li>Seri boleh terus memanjang sampai penuh 13 kartu.</li></ul></article>
+    <article class="rule"><h3>Pok</h3><div class="example">7♥ · 7♣ · 7♦</div><ul><li>3–4 kartu sama angka dengan lambang berbeda.</li><li>Boleh memakai dua kartu sama angka plus satu joker.</li><li>Sambung pok dengan satu kartu senilai atau joker.</li><li>Kartu identik dari dek kedua juga bisa masuk.</li></ul></article>
+    <article class="rule"><h3>Joker & As Sekop</h3><div class="example">★ · ☆ · A♠★</div><ul><li>Ada joker warna, joker hitam, dan As Sekop berbintang.</li><li>Semua kartu pengganti bersifat wild.</li><li>Nilai joker tetap pada posisi yang dipilih.</li><li>Joker di ujung seri bisa mematikan kartu berikutnya.</li></ul></article>
+    <article class="rule"><h3>Poin</h3><ul><li>Habis dengan sambungan: <b>LENG +50</b>.</li><li>Habis dengan kelompok: <b>SONG +100</b>.</li><li>Semua 20 kartu habis pada giliran pertama: <b>SONG awal +150</b>.</li><li>Kartu tersisa mengurangi poin; joker dan As Sekop bernilai −50.</li></ul></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div><div class="eyebrow">04 · Di dalam permainan</div><h2>Meja yang hidup</h2></div><p>Empat tema, animasi kartu, suara halus, rekap ronde, dan hasil yang bisa disimpan atau dibagikan.</p></div>
+  <div class="gallery">
+    <figure><img src="../assets/song-leng-tema.jpg" alt="Empat tema meja Song Leng"><figcaption>Nusantara Emas, Malam Ungu, Kasino Merah, dan Samudra Biru.</figcaption></figure>
+    <figure><img src="../assets/song-leng-lobby.jpg" alt="Lobby Song Leng dengan status siap pemain"><figcaption>Lobby online dengan status Siap dan kontrol host.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="grid2">
+  <article class="card"><div class="tag">Web</div><div class="icon">💻</div><h3>Langsung dari browser</h3><p>Buka alamatnya di HP atau komputer. Tidak perlu install untuk mulai bermain.</p><div class="actions"><a class="btn" href="https://songleng.pijargame.web.id">Buka Song Leng</a></div></article>
+  <article class="card"><div class="tag">Android</div><div class="icon">📱</div><h3>Menuju Play Store</h3><p>Versi Android sedang disiapkan untuk pengujian tertutup. Statusnya kami tulis apa adanya sampai benar-benar rilis.</p><div class="actions"><span class="btn ghost" aria-disabled="true">Uji rilis menyusul</span></div></article>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">05 · Pertanyaan umum</div><h2>Sebelum duduk di meja</h2></div></div>
+  <details><summary>Apakah Song Leng memakai uang asli?</summary><p>Tidak. Song Leng adalah permainan kartu hiburan tanpa judi uang asli dan tanpa pay-to-win.</p></details>
+  <details><summary>Harus install aplikasi dulu?</summary><p>Tidak. Versi web bisa langsung dimainkan dari browser HP atau komputer.</p></details>
+  <details><summary>Bisa main kalau teman belum lima orang?</summary><p>Bisa latihan melawan komputer. Untuk ruang online, pertandingan dimulai setelah lima pemain siap.</p></details>
+  <details><summary>Apa bedanya ruang umum dan private?</summary><p>Ruang umum tampil di daftar ruang yang menunggu pemain. Ruang private hanya bisa dimasuki lewat kode atau link undangan.</p></details>
+  <details><summary>Apa itu LENG dan SONG?</summary><p>LENG terjadi bila kartu terakhir habis lewat sambungan. SONG terjadi bila kartu habis dengan seri atau kelompok minimal tiga kartu.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap"><div class="eyebrow">Meja berikutnya menunggu</div><h2>Empat kursi kosong.<br>Satu untukmu.</h2><p>Ajak teman, buat ruang, dan buktikan siapa yang kartunya habis duluan.</p><div class="actions" style="justify-content:center"><a class="btn" href="https://songleng.pijargame.web.id">▶ Masuk ke Song Leng</a><a class="btn ghost" href="../">Kembali ke PiJAR Game</a></div></div></section>
+</main>
+
+<footer><div class="wrap"><b>Song Leng</b> · bagian dari PiJAR Game<br>Dibangun pelan-pelan, dimainkan sungguhan. Tanpa judi uang asli, tanpa pay-to-win.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite">Link tersalin</div>
+<script>
+const toast=document.getElementById('toast');
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const url=btn.dataset.copy;
+  try{await navigator.clipboard.writeText(url);toast.textContent='Link tersalin: '+url;}
+  catch(e){toast.textContent=url;}
+  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600);
+}));
+</script>
+</body>
+</html>
