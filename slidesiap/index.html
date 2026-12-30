@@ -1,35 +1,233 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlideSiap AI — Form Prompt Generator</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef3f2;color:#102a43}header{background:#102a43;color:white;padding:28px 5vw}.brand{font-weight:900;letter-spacing:.08em;color:#2dd4bf}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end}h1{font-size:clamp(34px,5vw,64px);line-height:.95;margin:12px 0}header p{color:#cbd5e1;max-width:720px}.badge{border:1px solid #2dd4bf;padding:18px;border-radius:18px}.badge b{font-size:34px;color:#fbbf24}main{display:grid;grid-template-columns:minmax(360px,1fr) minmax(420px,1.15fr);gap:22px;padding:24px 5vw}.card{background:white;border-radius:22px;padding:24px;box-shadow:0 12px 35px #102a4314}h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff}textarea{min-height:88px;resize:vertical}.styles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.style{border:2px solid transparent;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font-weight:700;font-size:12px}.style.active{border-color:#102a43;transform:translateY(-2px)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:999px;padding:13px 18px;font-weight:800;cursor:pointer}.primary{background:#ff6b5f;color:white}.secondary{background:#dff6f2;color:#075e55}.ghost{background:#e2e8f0}.output{white-space:pre-wrap;background:#0b1f33;color:#e6f4f1;border-radius:16px;padding:18px;min-height:520px;max-height:760px;overflow:auto;font:13px/1.55 Consolas,monospace}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.pill{background:#e0f2fe;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}.note{font-size:13px;color:#52606d}.toast{position:fixed;right:20px;bottom:20px;background:#102a43;color:white;padding:13px 18px;border-radius:12px;display:none}@media(max-width:900px){.hero,main{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.styles{grid-template-columns:repeat(2,1fr)}}
-</style></head><body>
-<header><div class="brand">SLIDESIAP AI · MVP</div><div class="hero"><div><h1>Isi form.<br>Prompt presentasi jadi.</h1><p>Buat prompt super detail untuk ChatGPT, Gemini, atau Canva AI—dengan aturan anti-karang angka, struktur slide, gaya visual terkunci, dan keluaran PPTX editable.</p></div><div class="badge"><b>1 menit</b><br>dari brief mentah menjadi prompt siap tempel</div></div></header>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="SlideSiap AI 2.0 — prompt presentasi editable, 25 gaya visual, upload dokumen lokal, format 16:9 dan 9:16.">
+<title>SlideSiap AI 2.0 — Prompt Presentasi Siap Pakai</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--navy:#102a43;--ink:#17324d;--teal:#14b8a6;--teal2:#0f766e;--coral:#ff6b5f;--gold:#fbbf24;--bg:#edf3f2;--muted:#5b6b7b;--line:#d7e1e8;--card:#fff;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+header{background:radial-gradient(circle at 88% 12%,#155e63 0,transparent 34%),linear-gradient(135deg,#0b1f33,#12395c);color:#fff;padding:28px 5vw 34px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:.09em}.brand img{width:46px;height:46px;border-radius:13px}.brand small{display:block;color:#5eead4;letter-spacing:.14em;font-size:11px}
+.install{display:none;border:1px solid #5eead4;background:#0f766e;color:#fff;border-radius:999px;padding:11px 17px;font-weight:850}.install.show{display:inline-flex}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:32px;align-items:end;margin-top:34px}h1{font-size:clamp(38px,6vw,72px);line-height:.96;letter-spacing:-.04em;margin:0 0 16px}h1 em{color:#5eead4;font-style:normal}.hero p{color:#d6e4ef;max-width:780px;font-size:clamp(16px,2vw,20px);margin:0}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}.badge{border:1px solid #ffffff38;background:#ffffff12;border-radius:18px;padding:17px;backdrop-filter:blur(8px)}.badge b{display:block;font-size:30px;color:var(--gold);line-height:1}.badge span{font-size:13px;color:#dbeafe}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;padding:24px 5vw 42px;align-items:start}.card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:0 14px 38px #102a4314;min-width:0}.card h2{margin:0 0 6px;font-size:25px;letter-spacing:-.02em}.sub{color:var(--muted);margin:0 0 18px}.section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.section:first-of-type{border:0;padding:0;margin:0}.section h3{margin:0 0 4px;font-size:16px}.hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;font-weight:800;display:block;margin:13px 0 6px}input[type=text],input[type=number],select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;color:var(--ink)}textarea{min-height:92px;resize:vertical}input[type=color]{width:100%;height:48px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;padding:5px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choices.two{grid-template-columns:1fr 1fr}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:block;height:100%;border:2px solid var(--line);border-radius:15px;padding:12px;background:#f8fafc;font-weight:850;font-size:13px;transition:.15s}.choice small{display:block;color:var(--muted);font-weight:600;margin-top:3px}.choice input:checked+span{border-color:var(--teal2);background:#ecfdf5;box-shadow:0 5px 16px #0f766e1c}.choice input:focus-visible+span{outline:3px solid #f59e0b;outline-offset:2px}
+.styles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto;padding:3px}.style{border:2px solid transparent;border-radius:14px;padding:11px 7px;min-height:64px;text-align:center;font-weight:850;font-size:11px;line-height:1.25;transition:.15s}.style:hover{transform:translateY(-1px)}.style.active{border-color:var(--navy);box-shadow:0 6px 16px #102a4326;transform:translateY(-2px)}
+.upload{border:2px dashed #94a3b8;border-radius:17px;padding:18px;background:#f8fafc;text-align:center}.upload.drag{border-color:var(--teal2);background:#ecfdf5}.upload input{max-width:100%}.privacy{display:flex;gap:9px;align-items:flex-start;background:#ecfdf5;border:1px solid #99f6e4;color:#115e59;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:12px}.file-status{display:none;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:13px;overflow-wrap:anywhere}.file-status.show{display:block}.file-status.error{border-color:#fecaca;background:#fef2f2;color:#991b1b}.file-status button{margin-top:9px}
+.checks{display:grid;gap:8px;margin-top:14px}.check{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px;font-weight:700}.check input{width:19px;height:19px;margin-top:2px;accent-color:var(--teal2)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:900}.primary{background:var(--coral);color:#fff}.secondary{background:#dff6f2;color:#075e55}.ghost{background:#e2e8f0;color:#334155}.small{padding:9px 13px;font-size:13px}
+.output-wrap{position:sticky;top:18px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:#e0f2fe;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1f33;color:#e6f4f1;border-radius:17px;padding:18px;min-height:560px;max-height:760px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.note{font-size:13px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 5vw 42px}.feature{background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 28px #102a4310}.feature b{display:block;margin-bottom:5px}.feature p{margin:0;color:var(--muted);font-size:13px}
+footer{padding:0 5vw 34px;color:var(--muted);font-size:13px}.toast{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--navy);color:#fff;padding:13px 18px;border-radius:13px;display:none;box-shadow:0 14px 35px #0004;max-width:min(420px,calc(100vw - 40px))}
+@media(max-width:980px){.hero,main{grid-template-columns:1fr}.output-wrap{position:static}.features{grid-template-columns:1fr 1fr}.styles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){header{padding:22px 18px 28px}main{padding:18px 14px 30px}.card{padding:19px}.grid,.choices,.choices.two,.features{grid-template-columns:1fr}.badges{grid-template-columns:1fr 1fr}.styles{grid-template-columns:repeat(2,minmax(0,1fr));max-height:360px}.output{min-height:460px}.actions .btn{flex:1 1 auto}.features{padding:0 14px 30px}footer{padding:0 14px 28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand"><img src="icon-192.png" alt=""><div>SLIDESIAP AI<small>VERSI 2.0 · APLIKASI WEB</small></div></div>
+    <button class="install" id="installBtn" type="button">Pasang aplikasi</button>
+  </div>
+  <div class="hero">
+    <div><h1>Brief masuk.<br><em>Slide siap presentasi.</em></h1><p>Buat prompt presentasi yang rapi, faktual, dan siap ditempel ke ChatGPT, Gemini, atau Canva AI. Kunci isi dokumenmu, pilih 25 gaya visual, lalu hasilkan semua slide sekaligus atau satu per satu.</p></div>
+    <div class="badges" aria-label="Ringkasan fitur"><div class="badge"><b>25</b><span>gaya visual original</span></div><div class="badge"><b>2 rasio</b><span>16:9 dan 9:16</span></div><div class="badge"><b>Lokal</b><span>file dibaca di browser</span></div><div class="badge"><b>PPTX</b><span>tetap bisa diedit</span></div></div>
+  </div>
+</header>
+
 <main>
-<section class="card"><h2>Brief presentasi</h2>
-<label>Judul / topik *</label><input id="topic" value="Evaluasi Kinerja Operasi Semester I">
-<label>Tujuan presentasi</label><textarea id="goal">Menjelaskan capaian, masalah utama, dan keputusan tindak lanjut kepada manajemen.</textarea>
-<div class="grid"><div><label>Audiens</label><select id="audience"><option>Manajemen / direksi</option><option>Atasan langsung</option><option>Tim internal</option><option>Pelanggan</option><option>Mahasiswa / peserta pelatihan</option><option>Publik</option></select></div><div><label>Jumlah slide</label><input id="slides" type="number" min="3" max="30" value="10"></div></div>
-<div class="grid"><div><label>Format keluaran</label><select id="format"><option>PPTX editable</option><option>Gambar slide 16:9</option><option>Canva presentation</option><option>Outline + naskah pembicara</option></select></div><div><label>Nada bahasa</label><select id="tone"><option>Korporat tegas</option><option>Profesional hangat</option><option>Akademik</option><option>Persuasif penjualan</option><option>Sederhana untuk publik</option></select></div></div>
-<label>Gaya visual</label><div class="styles" id="styles"></div>
-<div class="grid"><div><label>Warna utama brand</label><input id="color1" type="color" value="#102a43"></div><div><label>Warna aksen</label><input id="color2" type="color" value="#14b8a6"></div></div>
-<label>Data, fakta, dan angka yang boleh dipakai</label><textarea id="data" placeholder="Tempel data sumber di sini. Kosongkan bila belum ada—AI wajib memakai [XX], bukan mengarang."></textarea>
-<label>Pesan utama yang harus diingat audiens</label><textarea id="message">Kinerja membaik, tetapi tiga risiko utama membutuhkan keputusan dan pemilik tindak lanjut yang jelas.</textarea>
-<label>Keputusan / tindakan yang diminta</label><input id="decision" value="Setujui prioritas tindak lanjut dan penanggung jawabnya">
-<label><input id="notes" type="checkbox" checked style="width:auto"> Sertakan catatan pembicara</label>
-<label><input id="qa" type="checkbox" checked style="width:auto"> Sertakan antisipasi pertanyaan dan jawaban</label>
-<label><input id="audit" type="checkbox" checked style="width:auto"> Sertakan audit angka dan daftar verifikasi</label>
-<div class="actions"><button class="primary" onclick="generate()">Buat prompt</button><button class="secondary" onclick="sample()">Isi contoh PLN</button><button class="ghost" onclick="clearForm()">Bersihkan</button></div>
-<p class="note">MVP berjalan lokal di browser. Data tidak dikirim ke server.</p></section>
-<section class="card"><h2>Prompt siap tempel</h2><div class="meta" id="meta"></div><div class="output" id="output"></div><div class="actions"><button class="primary" onclick="copyPrompt()">Salin prompt</button><button class="secondary" onclick="downloadPrompt()">Unduh .txt</button></div><p class="note">Tempel ke ChatGPT/Gemini/Canva AI. Untuk PPTX editable, minta AI membuat file PowerPoint—bukan hanya gambar slide.</p></section>
-</main><div class="toast" id="toast"></div>
+<section class="card" aria-labelledby="briefTitle">
+  <h2 id="briefTitle">Brief presentasi</h2>
+  <p class="sub">Semua pilihan langsung memperbarui prompt hasil.</p>
+
+  <div class="section">
+    <h3>1. Tujuan dan audiens</h3>
+    <label for="topic">Judul / topik *</label><input id="topic" type="text" value="Evaluasi Kinerja Operasi Semester I">
+    <label for="goal">Tujuan presentasi</label><textarea id="goal">Menjelaskan capaian, masalah utama, dan keputusan tindak lanjut kepada manajemen.</textarea>
+    <div class="grid">
+      <div><label for="audience">Audiens</label><select id="audience"><option>Manajemen / direksi</option><option>Atasan langsung</option><option>Tim internal</option><option>Pelanggan</option><option>Mahasiswa / peserta pelatihan</option><option>Publik</option></select></div>
+      <div><label for="slides">Jumlah slide</label><input id="slides" type="number" min="3" max="30" value="10"></div>
+    </div>
+    <label for="message">Pesan utama yang harus diingat audiens</label><textarea id="message">Kinerja membaik, tetapi tiga risiko utama membutuhkan keputusan dan pemilik tindak lanjut yang jelas.</textarea>
+    <label for="decision">Keputusan / tindakan yang diminta</label><input id="decision" type="text" value="Setujui prioritas tindak lanjut dan penanggung jawabnya">
+  </div>
+
+  <div class="section">
+    <h3>2. Mode materi</h3>
+    <p class="hint">Tentukan seberapa bebas AI boleh menyusun ulang isi.</p>
+    <div class="choices" role="radiogroup" aria-label="Mode materi">
+      <label class="choice"><input type="radio" name="materialMode" value="brief" checked><span>Buat dari brief<small>AI menyusun struktur dan narasi</small></span></label>
+      <label class="choice"><input type="radio" name="materialMode" value="locked"><span>Isi dikunci<small>Judul dan poin kata per kata</small></span></label>
+      <label class="choice"><input type="radio" name="materialMode" value="tidy"><span>Rapikan<small>Typo dan alur saja, makna tetap</small></span></label>
+    </div>
+
+    <label for="fileInput">Upload dokumen sumber</label>
+    <div class="upload" id="dropZone">
+      <input id="fileInput" type="file" accept=".pdf,.xlsx,.xls,.csv,.docx,.pptx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/markdown">
+      <p class="hint" style="margin:10px 0 0">atau seret file ke kotak ini · PDF, Excel, CSV, Word, PowerPoint, TXT, MD · maks. 15 MB</p>
+    </div>
+    <div class="privacy"><span aria-hidden="true">🔒</span><span><strong>Privasi:</strong> file diproses lokal di browser ini dan tidak dikirim ke server SlideSiap. Library pembaca format disertakan bersama aplikasi; isi file tidak diunggah oleh aplikasi ini.</span></div>
+    <div class="file-status" id="fileStatus" aria-live="polite"></div>
+
+    <label for="data" id="dataLabel">Data, fakta, dan angka yang boleh dipakai</label>
+    <textarea id="data" style="min-height:150px" placeholder="Tempel data sumber di sini atau upload dokumen. Kosongkan bila belum ada—AI wajib memakai [XX], bukan mengarang."></textarea>
+  </div>
+
+  <div class="section">
+    <h3>3. Keluaran dan cara membuat</h3>
+    <div class="grid">
+      <div><label for="format">Format keluaran</label><select id="format"><option>PPTX editable</option><option>Gambar slide</option><option>Canva presentation</option><option>Outline + naskah pembicara</option></select></div>
+      <div><label for="ratio">Rasio slide</label><select id="ratio"><option value="16:9">16:9 — presentasi</option><option value="9:16">9:16 — Story / Reels</option></select></div>
+    </div>
+    <label>Mode pembuatan</label>
+    <div class="choices two" role="radiogroup" aria-label="Mode pembuatan">
+      <label class="choice"><input type="radio" name="generationMode" value="all" checked><span>Semua slide sekaligus<small>Outline lalu seluruh slide</small></span></label>
+      <label class="choice"><input type="radio" name="generationMode" value="one"><span>Satu per satu<small>Berhenti tiap slide, lanjut atas perintah</small></span></label>
+    </div>
+    <label for="tone">Nada bahasa</label><select id="tone"><option>Korporat tegas</option><option>Profesional hangat</option><option>Akademik</option><option>Persuasif penjualan</option><option>Sederhana untuk publik</option></select>
+  </div>
+
+  <div class="section">
+    <h3>4. Gaya visual</h3>
+    <p class="hint">25 gaya original SlideSiap. Warna brand tetap bisa kamu kunci sendiri.</p>
+    <div class="styles" id="styles" role="listbox" aria-label="Pilihan gaya visual"></div>
+    <div class="grid">
+      <div><label for="color1">Warna utama brand</label><input id="color1" type="color" value="#102a43"></div>
+      <div><label for="color2">Warna aksen</label><input id="color2" type="color" value="#14b8a6"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5. Perlengkapan presentasi</h3>
+    <div class="checks">
+      <label class="check"><input id="notes" type="checkbox" checked><span>Catatan pembicara per slide</span></label>
+      <label class="check"><input id="qa" type="checkbox" checked><span>Antisipasi pertanyaan dan jawaban</span></label>
+      <label class="check"><input id="audit" type="checkbox" checked><span>Audit angka dan daftar verifikasi</span></label>
+    </div>
+    <div class="actions"><button class="btn primary" type="button" onclick="generate()">Buat prompt</button><button class="btn secondary" type="button" onclick="sample()">Isi contoh PLN</button><button class="btn ghost" type="button" onclick="clearForm()">Bersihkan</button></div>
+    <p class="note" id="installHint">SlideSiap 2.0 dapat dipasang sebagai aplikasi bila browser menampilkan tombol “Pasang aplikasi”. Tanpa dipasang pun, semua fitur web tetap berjalan.</p>
+  </div>
+</section>
+
+<section class="card output-wrap" aria-labelledby="outputTitle">
+  <h2 id="outputTitle">Prompt siap tempel</h2>
+  <p class="sub">Tempel ke ChatGPT, Gemini, atau Canva AI. Untuk PPTX editable, minta file PowerPoint—bukan hanya gambar slide.</p>
+  <div class="meta" id="meta"></div>
+  <div class="output" id="output" aria-live="polite"></div>
+  <div class="actions"><button class="btn primary" type="button" onclick="copyPrompt()">Salin prompt</button><button class="btn secondary" type="button" onclick="downloadPrompt()">Unduh .txt</button></div>
+  <p class="note">Aturan anti-karang selalu aktif: fakta hanya dari sumber, data kosong menjadi [XX], dan angka penting wajib diaudit.</p>
+</section>
+</main>
+
+<section class="features" aria-label="Keunggulan SlideSiap">
+  <div class="feature"><b>Isi tidak diambil alih AI</b><p>Mode kunci mempertahankan judul, urutan, poin, dan angka kata per kata.</p></div>
+  <div class="feature"><b>Dokumen dibaca lokal</b><p>PDF, Excel, Word, PowerPoint, CSV, TXT, dan MD diekstrak di browser.</p></div>
+  <div class="feature"><b>Editable, bukan gambar mati</b><p>Prompt mengutamakan teks, tabel, dan grafik native yang bisa diubah.</p></div>
+  <div class="feature"><b>Siap ditanya atasan</b><p>Catatan pembicara, Q&amp;A, audit angka, dan checklist verifikasi ikut dibuat.</p></div>
+</section>
+<footer>SlideSiap AI 2.0 · PiJAR Game · Periksa kembali angka dan fakta sebelum presentasi digunakan.</footer>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const styles=[['Korporat Cerah','#dbeafe','#1d4ed8'],['Navy Premium','#102a43','#fbbf24'],['Teal Energi','#ccfbf1','#0f766e'],['Editorial Putih','#f8fafc','#111827'],['Pemerintahan','#e0e7ff','#3730a3'],['Teknologi Gelap','#111827','#22d3ee'],['UMKM Hangat','#ffedd5','#ea580c'],['Akademik Bersih','#fef9c3','#854d0e']];let selected=styles[1];
-const box=document.getElementById('styles');styles.forEach((s,i)=>{let d=document.createElement('button');d.className='style'+(i===1?' active':'');d.textContent=s[0];d.style.background=s[1];d.style.color=s[2];d.onclick=()=>{selected=s;document.querySelectorAll('.style').forEach(x=>x.classList.remove('active'));d.classList.add('active');generate()};box.appendChild(d)});
-const v=id=>document.getElementById(id).value.trim();const c=id=>document.getElementById(id).checked;
-function generate(){if(!v('topic')){toast('Isi judul/topik dulu');return}let n=Math.max(3,Math.min(30,+v('slides')||10));let extras=[c('notes')&&'catatan pembicara 60–90 kata per slide',c('qa')&&'10 antisipasi pertanyaan beserta jawaban berbasis data',c('audit')&&'tabel audit angka: angka, sumber, status verifikasi, dan risiko bila salah'].filter(Boolean).join('; ');
-let prompt=`Bertindaklah sebagai konsultan presentasi senior, desainer slide, dan pemeriksa fakta.\n\nTUGAS\nBuat presentasi ${v('format')} sebanyak ${n} slide, rasio 16:9, berjudul “${v('topic')}”.\n\nKONTEKS\n- Audiens: ${v('audience')}\n- Tujuan: ${v('goal')||'[TULIS TUJUAN]'}\n- Pesan utama: ${v('message')||'[TULIS PESAN UTAMA]'}\n- Keputusan/tindakan yang diminta: ${v('decision')||'[TULIS KEPUTUSAN]'}\n- Nada bahasa: ${v('tone')}\n\nDATA SUMBER YANG BOLEH DIPAKAI\n${v('data')||'Belum ada data yang diberikan.'}\n\nATURAN FAKTA — WAJIB\n1. Gunakan hanya fakta dan angka dari data sumber di atas.\n2. Dilarang mengarang angka, tanggal, nama, target, realisasi, penyebab, atau kesimpulan.\n3. Data yang belum tersedia tulis [XX — perlu diisi] dan masukkan ke daftar verifikasi.\n4. Pisahkan dengan jelas: fakta, interpretasi, asumsi, dan rekomendasi.\n5. Setiap angka penting wajib menyebut sumbernya di catatan slide.\n\nSTRUKTUR\n- Slide 1: sampul dengan judul, subjudul, audiens, dan tanggal [XX].\n- Slide 2: ringkasan eksekutif maksimal 3 poin.\n- Slide berikutnya: konteks, capaian/data, masalah/risiko, analisis penyebab, pilihan solusi, rekomendasi, rencana tindak lanjut, keputusan yang diminta, penutup.\n- Sesuaikan pembagian menjadi tepat ${n} slide tanpa mengulang isi.\n- Judul setiap slide harus berupa kesimpulan, bukan sekadar topik.\n- Satu slide hanya membawa satu pesan utama; maksimal 5 poin pendek.\n\nDESAIN TERKUNCI\n- Gaya: ${selected[0]}.\n- Warna utama: ${v('color1')}; warna aksen: ${v('color2')}; latar terang dan kontras tinggi.\n- Font sans-serif profesional yang sama di semua slide.\n- Gunakan ikon garis sederhana, tabel bersih, dan grafik yang datanya dapat diedit.\n- Hindari teks kecil, paragraf panjang, dekorasi berlebihan, dan gambar stok generik.\n- Nomor slide dan footer konsisten.\n\nKELUARAN TAMBAHAN\nSertakan ${extras||'ringkasan tindak lanjut'}.\n\nPROSES KERJA\n1. Tampilkan dulu outline ${n} slide: judul kesimpulan, isi utama, visual, dan data yang dibutuhkan.\n2. Tandai semua [XX] yang harus saya isi.\n3. Setelah outline, buat file/presentasi final sesuai format ${v('format')}.\n4. Akhiri dengan checklist verifikasi sebelum presentasi dikirim ke atasan.\n\nMulai dari outline. Jangan membuat angka baru.`;document.getElementById('output').textContent=prompt;document.getElementById('meta').innerHTML=`<span class="pill">${n} slide</span><span class="pill">${v('format')}</span><span class="pill">${selected[0]}</span><span class="pill">${prompt.length.toLocaleString('id-ID')} karakter</span>`;localStorage.setItem('slidesiap-prompt',prompt)}
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-async function copyPrompt(){await navigator.clipboard.writeText(document.getElementById('output').textContent);toast('Prompt tersalin')}
-function downloadPrompt(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('output').textContent],{type:'text/plain'}));a.download='prompt-slidesiap-ai.txt';a.click()}
-function sample(){topic.value='Evaluasi Dashboard Kinerja UPT Bengkulu';goal.value='Menjelaskan capaian dashboard, kualitas data, kendala integrasi, dan keputusan pengembangan berikutnya.';data.value='Contoh data: 34 dari 35 indikator berstatus BAIK; NKO Desember 102,20 dengan capping 110%. Angka lain belum diberikan.';message.value='Dashboard sudah membantu pemantauan, tetapi kualitas dan ketepatan pembaruan data menentukan kepercayaan manajemen.';decision.value='Setujui prioritas perbaikan data dan penanggung jawab tiap indikator';generate()}
-function clearForm(){['topic','goal','data','message','decision'].forEach(id=>document.getElementById(id).value='');generate()}
-document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',generate));generate();
-</script></body></html>
+const styles=[
+['Korporat Cerah','#dbeafe','#1d4ed8','bersih, terang, aksen biru profesional, ruang putih lega'],
+['Navy Premium','#102a43','#fbbf24','navy pekat, aksen emas, kesan eksekutif dan tenang'],
+['Teal Energi','#ccfbf1','#0f766e','teal segar, garis dinamis, kesan operasional modern'],
+['Editorial Putih','#f8fafc','#111827','tipografi editorial besar, grid majalah, minim dekorasi'],
+['Pemerintahan','#e0e7ff','#3730a3','formal, terstruktur, biru kelembagaan, tabel sangat rapi'],
+['Teknologi Gelap','#111827','#22d3ee','latar gelap, aksen sian, panel data futuristik'],
+['UMKM Hangat','#ffedd5','#ea580c','oranye hangat, foto produk besar, bahasa visual ramah'],
+['Akademik Bersih','#fef9c3','#854d0e','kuning lembut, sitasi jelas, diagram dan definisi menonjol'],
+['Data Command','#e0f2fe','#0369a1','dashboard KPI, kartu metrik, grafik dominan'],
+['Minimal Mono','#f3f4f6','#111827','hitam-putih minimal, satu aksen warna, fokus pesan'],
+['Tropis Segar','#dcfce7','#15803d','hijau tropis, bentuk organik, kesan berkelanjutan'],
+['Senja Kreatif','#ffe4e6','#be123c','gradasi senja terkendali, berani dan ekspresif'],
+['Bauhaus Grid','#fef3c7','#dc2626','geometri primer, grid tegas, komposisi playful terukur'],
+['Blueprint Teknik','#dbeafe','#1e40af','garis blueprint, anotasi teknis, diagram berlabel'],
+['Kertas Kraft','#f5f0e6','#92400e','tekstur kertas hangat, ilustrasi garis, kesan humanis'],
+['Neon Panggung','#1e1b4b','#a78bfa','ungu gelap, neon lembut, cocok keynote dan hiburan'],
+['Pastel Edukasi','#fae8ff','#a21caf','pastel ceria, ikon besar, ramah untuk pelatihan'],
+['Retro Poster','#ffedd5','#9a3412','tipografi poster retro, blok warna, kontras tinggi'],
+['Kaca Modern','#ecfeff','#0e7490','panel kaca buram, gradasi air, ringan dan premium'],
+['Tanah Nusantara','#fef3c7','#b45309','motif geometris Nusantara modern tanpa ornamen berlebihan'],
+['Laut Dalam','#cffafe','#155e75','biru laut bertingkat, gelombang halus, kesan eksplorasi'],
+['Ruang Angkasa','#e0e7ff','#4338ca','indigo kosmik, titik bintang halus, visual ambisius'],
+['Klinik Sehat','#dcfce7','#047857','hijau medis bersih, ikon kesehatan, kepercayaan tinggi'],
+['Finansial Tegas','#e2e8f0','#334155','abu-biru finansial, angka besar, tabel presisi'],
+['Cerita Anak','#fef9c3','#db2777','warna cerah, karakter sederhana, huruf besar dan ceria']
+];
+let selected=styles[1],lastExtract='',deferredInstall=null;
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),c=id=>$(id).checked;
+const styleBox=$('styles');
+styles.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='style'+(i===1?' active':'');b.textContent=s[0];b.style.background=s[1];b.style.color=s[2];b.setAttribute('role','option');b.setAttribute('aria-selected',i===1?'true':'false');b.onclick=()=>{selected=s;document.querySelectorAll('.style').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false')});b.classList.add('active');b.setAttribute('aria-selected','true');generate()};styleBox.appendChild(b)});
+function radio(name){return document.querySelector(`input[name="${name}"]:checked`).value}
+function materialInstruction(mode){if(mode==='locked')return `MODE MATERI: ISI DIKUNCI KATA PER KATA\n- Materi sumber adalah naskah final. Pertahankan urutan, judul, poin, nama, tanggal, dan angka persis kata per kata.\n- Dilarang memparafrase, meringkas, menambah klaim, mengganti istilah, atau mengubah tanda baca yang mengubah makna.\n- Kamu hanya boleh membagi materi ke slide, memilih hierarki visual, membuat tabel/grafik dari angka yang sudah ada, dan menambahkan label navigasi yang tidak mengubah isi.\n- Bila satu poin terlalu panjang untuk satu slide, pecah menjadi slide lanjutan tanpa memotong kata; beri tanda “lanjutan”.\n- Bila ada bagian yang tidak terbaca atau hilang, tulis [XX — perlu diisi], jangan menebak.`;
+if(mode==='tidy')return `MODE MATERI: RAPIKAN TANPA MENGUBAH MAKNA\n- Boleh memperbaiki typo, tanda baca, pengulangan, dan alur kalimat agar lebih jelas.\n- Dilarang mengubah makna, urutan keputusan, nama, tanggal, satuan, dan seluruh angka.\n- Jangan menambah fakta, penyebab, target, atau rekomendasi yang tidak ada di materi.\n- Tandai setiap perubahan substantif yang terpaksa dilakukan dalam daftar “perlu persetujuan”, jangan diam-diam mengganti isi.`;
+return `MODE MATERI: BUAT DARI BRIEF\n- Susun struktur, judul kesimpulan, dan narasi dari brief serta data sumber.\n- Boleh mengusulkan alur dan rekomendasi, tetapi pisahkan fakta, interpretasi, asumsi, dan rekomendasi.\n- Jangan menciptakan fakta atau angka di luar data sumber.`}
+function generationInstruction(mode,n,format){if(mode==='one')return `MODE PEMBUATAN: SATU PER SATU\n1. Buat dulu peta ${n} slide dalam satu tabel ringkas: nomor, judul, pesan utama, visual, dan data yang dipakai.\n2. Setelah peta, buat HANYA Slide 1 secara lengkap sesuai format ${format}.\n3. Berhenti dan tunggu perintah saya “lanjut” sebelum membuat slide berikutnya.\n4. Pada setiap lanjutan, buat satu slide saja, pertahankan gaya, warna, font, footer, dan penomoran yang sama.\n5. Jangan mengulang slide sebelumnya kecuali saya meminta revisi.\n6. Setelah slide terakhir, berikan audit angka, Q&A, dan checklist verifikasi bila diminta.`;
+return `MODE PEMBUATAN: SEMUA SLIDE SEKALIGUS\n1. Tampilkan outline ${n} slide: judul kesimpulan, isi utama, visual, dan data yang dibutuhkan.\n2. Tandai semua [XX] yang harus saya isi.\n3. Lanjutkan membuat seluruh ${n} slide secara berurutan dalam satu hasil final sesuai format ${format}; jangan berhenti di tengah.\n4. Akhiri dengan audit angka, Q&A, dan checklist verifikasi bila diminta.`}
+function generate(){if(!v('topic')){toast('Isi judul/topik dulu');return}
+const n=Math.max(3,Math.min(30,parseInt(v('slides'),10)||10)),ratio=v('ratio'),format=v('format'),mode=radio('materialMode'),gen=radio('generationMode');
+const extras=[c('notes')&&'catatan pembicara 60–90 kata per slide',c('qa')&&'10 antisipasi pertanyaan beserta jawaban berbasis data',c('audit')&&'tabel audit angka: angka, sumber, status verifikasi, dan risiko bila salah'].filter(Boolean).join('; ');
+const ratioRule=ratio==='9:16'?'Rasio vertikal 9:16 (1080×1920). Gunakan huruf sangat besar, maksimal 3 poin pendek per slide, margin aman atas-bawah untuk Story/Reels, visual utama di tengah, dan jangan menaruh teks penting di 12% area teratas/terbawah.':'Rasio 16:9 (1920×1080). Gunakan komposisi presentasi layar lebar, hierarki judul–isi–visual yang jelas, dan ruang putih cukup.';
+const formatRule=format==='PPTX editable'?'Keluaran wajib file PowerPoint .pptx yang dapat diedit: teks, tabel, dan grafik harus native/editable, bukan gambar rata.':format==='Gambar slide'?'Keluaran gambar slide terpisah untuk setiap slide, konsisten gaya dan penomorannya; sediakan juga teks final tiap slide agar mudah disalin.':format==='Canva presentation'?'Keluaran presentasi Canva dengan elemen teks dan bentuk yang dapat diedit; hindari mengunci seluruh slide menjadi satu gambar.':'Keluaran outline rinci dan naskah pembicara per slide, termasuk arahan visual dan transisi.';
+const prompt=`Bertindaklah sebagai konsultan presentasi senior, desainer slide, dan pemeriksa fakta.\n\nTUGAS\nBuat presentasi ${format} sebanyak ${n} slide, rasio ${ratio}, berjudul “${v('topic')}”.\n${formatRule}\n\nKONTEKS\n- Audiens: ${v('audience')}\n- Tujuan: ${v('goal')||'[TULIS TUJUAN]'}\n- Pesan utama: ${v('message')||'[TULIS PESAN UTAMA]'}\n- Keputusan/tindakan yang diminta: ${v('decision')||'[TULIS KEPUTUSAN]'}\n- Nada bahasa: ${v('tone')}\n\n${materialInstruction(mode)}\n\nDATA / MATERI SUMBER\n${v('data')||'Belum ada data yang diberikan.'}\n\nATURAN FAKTA — WAJIB\n1. Gunakan hanya fakta dan angka dari data/materi sumber di atas.\n2. Dilarang mengarang angka, tanggal, nama, target, realisasi, penyebab, atau kesimpulan.\n3. Data yang belum tersedia tulis [XX — perlu diisi] dan masukkan ke daftar verifikasi.\n4. Pisahkan dengan jelas: fakta, interpretasi, asumsi, dan rekomendasi.\n5. Setiap angka penting wajib menyebut sumbernya di catatan slide.\n6. Bila sumber saling bertentangan, tampilkan konfliknya dan minta verifikasi; jangan memilih diam-diam.\n\nSTRUKTUR\n- Slide 1: sampul dengan judul, subjudul, audiens, dan tanggal [XX].\n- Slide 2: ringkasan eksekutif maksimal 3 poin, kecuali mode isi dikunci mengharuskan urutan materi dipertahankan.\n- Slide berikutnya: konteks, capaian/data, masalah/risiko, analisis penyebab, pilihan solusi, rekomendasi, rencana tindak lanjut, keputusan yang diminta, penutup.\n- Sesuaikan pembagian menjadi tepat ${n} slide tanpa mengulang isi.\n- Judul setiap slide harus berupa kesimpulan, bukan sekadar topik, kecuali judul materi yang dikunci.\n- Satu slide hanya membawa satu pesan utama; maksimal 5 poin pendek.\n\nDESAIN TERKUNCI\n- Gaya: ${selected[0]} — ${selected[3]}.\n- Warna utama brand: ${v('color1')}; warna aksen: ${v('color2')}.\n- ${ratioRule}\n- Font sans-serif profesional yang sama di semua slide; kontras tinggi dan terbaca dari jarak jauh.\n- Gunakan ikon garis sederhana, tabel bersih, dan grafik yang datanya dapat diedit.\n- Hindari teks kecil, paragraf panjang, dekorasi berlebihan, dan gambar stok generik.\n- Nomor slide dan footer konsisten.\n\nKELUARAN TAMBAHAN\nSertakan ${extras||'ringkasan tindak lanjut'}.\n\n${generationInstruction(gen,n,format)}\n\nMulai sekarang. Jangan membuat angka baru.`;
+$('output').textContent=prompt;
+const modeLabel={brief:'Dari brief',locked:'Isi dikunci',tidy:'Rapikan'}[mode],genLabel=gen==='one'?'Satu per satu':'Sekaligus';
+$('meta').innerHTML=[`${n} slide`,ratio,format,modeLabel,genLabel,selected[0],`${prompt.length.toLocaleString('id-ID')} karakter`].map(x=>`<span class="pill">${x}</span>`).join('');
+try{localStorage.setItem('slidesiap-v2-prompt',prompt)}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._timer);e._timer=setTimeout(()=>e.style.display='none',2600)}
+async function copyPrompt(){try{await navigator.clipboard.writeText($('output').textContent);toast('Prompt tersalin')}catch(e){toast('Gagal menyalin otomatis — blok teks prompt lalu salin manual')}}
+function downloadPrompt(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('output').textContent],{type:'text/plain;charset=utf-8'}));a.download='prompt-slidesiap-ai-2.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function sample(){$('topic').value='Evaluasi Dashboard Kinerja UPT Bengkulu';$('goal').value='Menjelaskan capaian dashboard, kualitas data, kendala integrasi, dan keputusan pengembangan berikutnya.';$('data').value='Contoh data: 34 dari 35 indikator berstatus BAIK; NKO Desember 102,20 dengan capping 110%. Angka lain belum diberikan.';$('message').value='Dashboard sudah membantu pemantauan, tetapi kualitas dan ketepatan pembaruan data menentukan kepercayaan manajemen.';$('decision').value='Setujui prioritas perbaikan data dan penanggung jawab tiap indikator';generate();toast('Contoh PLN dimuat')}
+function clearForm(){['topic','goal','data','message','decision'].forEach(id=>$(id).value='');lastExtract='';setFileStatus('');$('output').textContent='Isi judul/topik untuk membuat prompt.';$('meta').innerHTML='';toast('Form dibersihkan')}
+function setFileStatus(html,isError=false){const e=$('fileStatus');e.innerHTML=html;e.className='file-status'+(html?' show':'')+(isError?' error':'')}
+const scriptCache={};
+function loadScript(src){if(scriptCache[src])return scriptCache[src];scriptCache[src]=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Library pembaca file gagal dimuat. Muat ulang aplikasi lalu coba lagi.'));document.head.appendChild(s)});return scriptCache[src]}
+async function extractFile(file){
+ const ext=(file.name.split('.').pop()||'').toLowerCase();
+ if(['txt','md','csv'].includes(ext))return await file.text();
+ if(['xlsx','xls'].includes(ext)){await loadScript('vendor/xlsx.full.min.js');const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});return wb.SheetNames.map(name=>`[Sheet: ${name}]\n${XLSX.utils.sheet_to_csv(wb.Sheets[name])}`).join('\n\n')}
+ if(ext==='docx'){await loadScript('vendor/mammoth.browser.min.js');const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return r.value}
+ if(ext==='pptx'){await loadScript('vendor/jszip.min.js');const zip=await JSZip.loadAsync(await file.arrayBuffer());const slides=Object.keys(zip.files).filter(x=>/^ppt\/slides\/slide\d+\.xml$/.test(x)).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));if(!slides.length)throw new Error('Tidak ada slide yang dapat dibaca dari file PowerPoint ini.');const parts=[];for(const path of slides){const xml=await zip.file(path).async('text');const doc=new DOMParser().parseFromString(xml,'application/xml');const texts=[...doc.getElementsByTagName('a:t')].map(x=>x.textContent.trim()).filter(Boolean);parts.push(`[Slide ${parts.length+1}]\n${texts.join('\n')}`)}return parts.join('\n\n')}
+ if(ext==='pdf'){await loadScript('vendor/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const pages=[];for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);const tc=await page.getTextContent();pages.push(`[Halaman ${i}]\n${tc.items.map(x=>x.str).join(' ')}`)}return pages.join('\n\n')}
+ throw new Error('Format file belum didukung. Gunakan PDF, Excel, CSV, Word, PowerPoint, TXT, atau MD.');
+}
+async function handleFile(file){
+ if(!file)return;
+ if(file.size>15*1024*1024){setFileStatus(`<strong>Gagal:</strong> ${escapeHtml(file.name)} berukuran ${(file.size/1048576).toFixed(1)} MB, melebihi batas 15 MB. Kecilkan file atau tempel bagian pentingnya saja.`,true);return}
+ setFileStatus(`Membaca <strong>${escapeHtml(file.name)}</strong> secara lokal…`);
+ try{
+  let text=(await extractFile(file)).replace(/\r\n/g,'\n').trim();
+  if(!text)throw new Error('Tidak ada teks yang berhasil diekstrak. File mungkin berupa hasil scan/gambar atau terproteksi; gunakan OCR atau tempel teksnya manual.');
+  const originalLength=text.length,limit=120000;let truncated=false;
+  if(text.length>limit){text=text.slice(0,limit);truncated=true}
+  lastExtract=`\n\n--- HASIL EKSTRAK FILE: ${file.name} ---\n${text}\n--- AKHIR EKSTRAK FILE ---`;
+  $('data').value=($('data').value.trim()?$('data').value.trim():'')+lastExtract;
+  setFileStatus(`<strong>Berhasil:</strong> ${escapeHtml(file.name)} · ${originalLength.toLocaleString('id-ID')} karakter diekstrak${truncated?` · dipotong menjadi ${limit.toLocaleString('id-ID')} karakter pertama agar prompt tetap wajar`:''}.<br>Periksa hasil ekstrak di field data sebelum memakai prompt.<br><button class="btn ghost small" type="button" onclick="removeExtract()">Hapus hasil ekstrak ini</button>`);
+  generate();toast('Dokumen berhasil dibaca lokal');
+ }catch(err){setFileStatus(`<strong>Gagal membaca ${escapeHtml(file.name)}:</strong> ${escapeHtml(err.message||'Format tidak dapat diproses.')} Isi file tidak dikarang; coba format lain atau tempel teksnya manual.`,true)}
+ finally{$('fileInput').value=''}
+}
+function removeExtract(){if(lastExtract&&$('data').value.includes(lastExtract))$('data').value=$('data').value.replace(lastExtract,'').trim();lastExtract='';setFileStatus('Hasil ekstrak terakhir sudah dihapus dari field data.');generate()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+$('fileInput').addEventListener('change',e=>handleFile(e.target.files[0]));
+const dz=$('dropZone');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id!=='fileInput')e.addEventListener('input',generate)});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.add('show');$('installHint').textContent='Browser mendukung pemasangan. Klik tombol “Pasang aplikasi” di bagian atas untuk menambahkan SlideSiap ke layar utama.'});
+$('installBtn').addEventListener('click',async()=>{if(!deferredInstall){toast('Gunakan menu browser → Pasang aplikasi / Tambahkan ke layar utama');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.remove('show')});
+window.addEventListener('appinstalled',()=>{toast('SlideSiap AI 2.0 berhasil dipasang');$('installBtn').classList.remove('show')});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+generate();
+</script>
+</body>
+</html>
