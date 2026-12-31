@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a43">
-<meta name="description" content="SlideSiap AI 2.0 — prompt presentasi editable, 25 gaya visual, upload dokumen lokal, format 16:9 dan 9:16.">
-<title>SlideSiap AI 2.0 — Prompt Presentasi Siap Pakai</title>
+<meta name="description" content="SlideSiap AI 2.1 Anti-Slop — prompt presentasi editable, report kantor anti-slop, 25 gaya visual, upload dokumen lokal, format 16:9 dan 9:16.">
+<title>SlideSiap AI 2.1 Anti-Slop — Prompt Presentasi Siap Pakai</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -23,24 +23,24 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choices.two{grid-template-columns:1fr 1fr}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:block;height:100%;border:2px solid var(--line);border-radius:15px;padding:12px;background:#f8fafc;font-weight:850;font-size:13px;transition:.15s}.choice small{display:block;color:var(--muted);font-weight:600;margin-top:3px}.choice input:checked+span{border-color:var(--teal2);background:#ecfdf5;box-shadow:0 5px 16px #0f766e1c}.choice input:focus-visible+span{outline:3px solid #f59e0b;outline-offset:2px}
 .styles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto;padding:3px}.style{border:2px solid transparent;border-radius:14px;padding:11px 7px;min-height:64px;text-align:center;font-weight:850;font-size:11px;line-height:1.25;transition:.15s}.style:hover{transform:translateY(-1px)}.style.active{border-color:var(--navy);box-shadow:0 6px 16px #102a4326;transform:translateY(-2px)}
 .upload{border:2px dashed #94a3b8;border-radius:17px;padding:18px;background:#f8fafc;text-align:center}.upload.drag{border-color:var(--teal2);background:#ecfdf5}.upload input{max-width:100%}.privacy{display:flex;gap:9px;align-items:flex-start;background:#ecfdf5;border:1px solid #99f6e4;color:#115e59;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:12px}.file-status{display:none;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:13px;overflow-wrap:anywhere}.file-status.show{display:block}.file-status.error{border-color:#fecaca;background:#fef2f2;color:#991b1b}.file-status button{margin-top:9px}
-.checks{display:grid;gap:8px;margin-top:14px}.check{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px;font-weight:700}.check input{width:19px;height:19px;margin-top:2px;accent-color:var(--teal2)}
+.checks{display:grid;gap:8px;margin-top:14px}.anti-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quality{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.quality div{background:#fff7ed;border:1px solid #fed7aa;border-radius:13px;padding:10px;text-align:center}.quality b{display:block;color:#9a3412;font-size:18px}.quality span{font-size:11px;color:#7c2d12;font-weight:750;line-height:1.25;display:block}.check{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px;font-weight:700}.check input{width:19px;height:19px;margin-top:2px;accent-color:var(--teal2)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:900}.primary{background:var(--coral);color:#fff}.secondary{background:#dff6f2;color:#075e55}.ghost{background:#e2e8f0;color:#334155}.small{padding:9px 13px;font-size:13px}
 .output-wrap{position:sticky;top:18px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:#e0f2fe;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1f33;color:#e6f4f1;border-radius:17px;padding:18px;min-height:560px;max-height:760px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.note{font-size:13px;color:var(--muted)}
 .features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 5vw 42px}.feature{background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 28px #102a4310}.feature b{display:block;margin-bottom:5px}.feature p{margin:0;color:var(--muted);font-size:13px}
 footer{padding:0 5vw 34px;color:var(--muted);font-size:13px}.toast{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--navy);color:#fff;padding:13px 18px;border-radius:13px;display:none;box-shadow:0 14px 35px #0004;max-width:min(420px,calc(100vw - 40px))}
 @media(max-width:980px){.hero,main{grid-template-columns:1fr}.output-wrap{position:static}.features{grid-template-columns:1fr 1fr}.styles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:620px){header{padding:22px 18px 28px}main{padding:18px 14px 30px}.card{padding:19px}.grid,.choices,.choices.two,.features{grid-template-columns:1fr}.badges{grid-template-columns:1fr 1fr}.styles{grid-template-columns:repeat(2,minmax(0,1fr));max-height:360px}.output{min-height:460px}.actions .btn{flex:1 1 auto}.features{padding:0 14px 30px}footer{padding:0 14px 28px}}
+@media(max-width:620px){header{padding:22px 18px 28px}main{padding:18px 14px 30px}.card{padding:19px}.grid,.choices,.choices.two,.features,.anti-grid{grid-template-columns:1fr}.quality{grid-template-columns:repeat(2,1fr)}.badges{grid-template-columns:1fr 1fr}.styles{grid-template-columns:repeat(2,minmax(0,1fr));max-height:360px}.output{min-height:460px}.actions .btn{flex:1 1 auto}.features{padding:0 14px 30px}footer{padding:0 14px 28px}}
 </style>
 </head>
 <body>
 <header>
   <div class="topbar">
-    <div class="brand"><img src="icon-192.png" alt=""><div>SLIDESIAP AI<small>VERSI 2.0 · APLIKASI WEB</small></div></div>
+    <div class="brand"><img src="icon-192.png" alt=""><div>SLIDESIAP AI<small>VERSI 2.1 · ANTI-SLOP</small></div></div>
     <button class="install" id="installBtn" type="button">Pasang aplikasi</button>
   </div>
   <div class="hero">
-    <div><h1>Brief masuk.<br><em>Slide siap presentasi.</em></h1><p>Buat prompt presentasi yang rapi, faktual, dan siap ditempel ke ChatGPT, Gemini, atau Canva AI. Kunci isi dokumenmu, pilih 25 gaya visual, lalu hasilkan semua slide sekaligus atau satu per satu.</p></div>
-    <div class="badges" aria-label="Ringkasan fitur"><div class="badge"><b>25</b><span>gaya visual original</span></div><div class="badge"><b>2 rasio</b><span>16:9 dan 9:16</span></div><div class="badge"><b>Lokal</b><span>file dibaca di browser</span></div><div class="badge"><b>PPTX</b><span>tetap bisa diedit</span></div></div>
+    <div><h1>Report masuk.<br><em>Slide anti-slop.</em></h1><p>Buat prompt presentasi yang tajam, faktual, dan tidak terlihat seperti template AI generik. Kunci isi dokumenmu, paksa satu pesan per slide, audit angka, lalu loloskan quality gate anti-slop sebelum final.</p></div>
+    <div class="badges" aria-label="Ringkasan fitur"><div class="badge"><b>25</b><span>gaya visual original</span></div><div class="badge"><b>2 rasio</b><span>16:9 dan 9:16</span></div><div class="badge"><b>Lokal</b><span>file dibaca di browser</span></div><div class="badge"><b>85+</b><span>skor quality gate anti-slop</span></div></div>
   </div>
 </header>
 
@@ -97,7 +97,28 @@ footer{padding:0 5vw 34px;color:var(--muted);font-size:13px}.toast{position:fixe
   </div>
 
   <div class="section">
-    <h3>4. Gaya visual</h3>
+    <h3>4. Mode Anti-Slop</h3>
+    <p class="hint">Pilih jenis presentasi. Prompt akan melarang pola AI generik dan mewajibkan quality gate sebelum hasil final.</p>
+    <div class="choices" role="radiogroup" aria-label="Mode Anti-Slop">
+      <label class="choice"><input type="radio" name="antiSlopMode" value="report" checked><span>Report kantor<small>KPI, varians, risiko, owner, deadline</small></span></label>
+      <label class="choice"><input type="radio" name="antiSlopMode" value="pitch"><span>Pitch / proposal<small>Masalah, bukti, solusi, keputusan</small></span></label>
+      <label class="choice"><input type="radio" name="antiSlopMode" value="education"><span>Edukasi / training<small>Konsep, contoh, latihan, cek paham</small></span></label>
+    </div>
+    <div class="checks">
+      <label class="check"><input id="antiSlopStrict" type="checkbox" checked><span>Anti-slop ketat — larang frasa generik, dekorasi kosong, dan layout template AI</span></label>
+      <label class="check"><input id="qualityGate" type="checkbox" checked><span>Quality gate — nilai hasil 0–100 dan revisi otomatis bila skor di bawah 85</span></label>
+    </div>
+    <div class="quality" aria-label="Kategori quality gate anti-slop">
+      <div><b>25</b><span>pesan &amp; struktur</span></div>
+      <div><b>25</b><span>bukti &amp; angka</span></div>
+      <div><b>20</b><span>hierarki visual</span></div>
+      <div><b>15</b><span>bahasa manusia</span></div>
+      <div><b>15</b><span>editable &amp; rapi</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5. Gaya visual</h3>
     <p class="hint">25 gaya original SlideSiap. Warna brand tetap bisa kamu kunci sendiri.</p>
     <div class="styles" id="styles" role="listbox" aria-label="Pilihan gaya visual"></div>
     <div class="grid">
@@ -107,14 +128,14 @@ footer{padding:0 5vw 34px;color:var(--muted);font-size:13px}.toast{position:fixe
   </div>
 
   <div class="section">
-    <h3>5. Perlengkapan presentasi</h3>
+    <h3>6. Perlengkapan presentasi</h3>
     <div class="checks">
       <label class="check"><input id="notes" type="checkbox" checked><span>Catatan pembicara per slide</span></label>
       <label class="check"><input id="qa" type="checkbox" checked><span>Antisipasi pertanyaan dan jawaban</span></label>
       <label class="check"><input id="audit" type="checkbox" checked><span>Audit angka dan daftar verifikasi</span></label>
     </div>
     <div class="actions"><button class="btn primary" type="button" onclick="generate()">Buat prompt</button><button class="btn secondary" type="button" onclick="sample()">Isi contoh PLN</button><button class="btn ghost" type="button" onclick="clearForm()">Bersihkan</button></div>
-    <p class="note" id="installHint">SlideSiap 2.0 dapat dipasang sebagai aplikasi bila browser menampilkan tombol “Pasang aplikasi”. Tanpa dipasang pun, semua fitur web tetap berjalan.</p>
+    <p class="note" id="installHint">SlideSiap 2.1 dapat dipasang sebagai aplikasi bila browser menampilkan tombol “Pasang aplikasi”. Tanpa dipasang pun, semua fitur web tetap berjalan.</p>
   </div>
 </section>
 
@@ -124,7 +145,7 @@ footer{padding:0 5vw 34px;color:var(--muted);font-size:13px}.toast{position:fixe
   <div class="meta" id="meta"></div>
   <div class="output" id="output" aria-live="polite"></div>
   <div class="actions"><button class="btn primary" type="button" onclick="copyPrompt()">Salin prompt</button><button class="btn secondary" type="button" onclick="downloadPrompt()">Unduh .txt</button></div>
-  <p class="note">Aturan anti-karang selalu aktif: fakta hanya dari sumber, data kosong menjadi [XX], dan angka penting wajib diaudit.</p>
+  <p class="note">Anti-karang + anti-slop selalu aktif: fakta hanya dari sumber, data kosong menjadi [XX], angka diaudit, dan hasil wajib lolos quality gate 85+.</p>
 </section>
 </main>
 
@@ -132,9 +153,9 @@ footer{padding:0 5vw 34px;color:var(--muted);font-size:13px}.toast{position:fixe
   <div class="feature"><b>Isi tidak diambil alih AI</b><p>Mode kunci mempertahankan judul, urutan, poin, dan angka kata per kata.</p></div>
   <div class="feature"><b>Dokumen dibaca lokal</b><p>PDF, Excel, Word, PowerPoint, CSV, TXT, dan MD diekstrak di browser.</p></div>
   <div class="feature"><b>Editable, bukan gambar mati</b><p>Prompt mengutamakan teks, tabel, dan grafik native yang bisa diubah.</p></div>
-  <div class="feature"><b>Siap ditanya atasan</b><p>Catatan pembicara, Q&amp;A, audit angka, dan checklist verifikasi ikut dibuat.</p></div>
+  <div class="feature"><b>Anti-slop, bukan template AI</b><p>Tanpa frasa generik, dekorasi kosong, tiga kartu seragam, atau grafik tanpa sumber.</p></div>
 </section>
-<footer>SlideSiap AI 2.0 · PiJAR Game · Periksa kembali angka dan fakta sebelum presentasi digunakan.</footer>
+<footer>SlideSiap AI 2.1 Anti-Slop · PiJAR Game · Periksa kembali angka dan fakta sebelum presentasi digunakan.</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -175,19 +196,77 @@ if(mode==='tidy')return `MODE MATERI: RAPIKAN TANPA MENGUBAH MAKNA\n- Boleh memp
 return `MODE MATERI: BUAT DARI BRIEF\n- Susun struktur, judul kesimpulan, dan narasi dari brief serta data sumber.\n- Boleh mengusulkan alur dan rekomendasi, tetapi pisahkan fakta, interpretasi, asumsi, dan rekomendasi.\n- Jangan menciptakan fakta atau angka di luar data sumber.`}
 function generationInstruction(mode,n,format){if(mode==='one')return `MODE PEMBUATAN: SATU PER SATU\n1. Buat dulu peta ${n} slide dalam satu tabel ringkas: nomor, judul, pesan utama, visual, dan data yang dipakai.\n2. Setelah peta, buat HANYA Slide 1 secara lengkap sesuai format ${format}.\n3. Berhenti dan tunggu perintah saya “lanjut” sebelum membuat slide berikutnya.\n4. Pada setiap lanjutan, buat satu slide saja, pertahankan gaya, warna, font, footer, dan penomoran yang sama.\n5. Jangan mengulang slide sebelumnya kecuali saya meminta revisi.\n6. Setelah slide terakhir, berikan audit angka, Q&A, dan checklist verifikasi bila diminta.`;
 return `MODE PEMBUATAN: SEMUA SLIDE SEKALIGUS\n1. Tampilkan outline ${n} slide: judul kesimpulan, isi utama, visual, dan data yang dibutuhkan.\n2. Tandai semua [XX] yang harus saya isi.\n3. Lanjutkan membuat seluruh ${n} slide secara berurutan dalam satu hasil final sesuai format ${format}; jangan berhenti di tengah.\n4. Akhiri dengan audit angka, Q&A, dan checklist verifikasi bila diminta.`}
+function antiSlopInstruction(mode,strict,quality){
+const modeRules={
+report:`MODE ANTI-SLOP: REPORT KANTOR
+- Alur wajib: kesimpulan eksekutif → KPI vs target → varians yang material → bukti penyebab → risiko/dampak → keputusan → action plan dengan owner dan deadline.
+- Setiap KPI tampilkan nilai, target, periode, satuan, arah perubahan, dan sumber. Jangan hanya menampilkan angka besar tanpa konteks.
+- Bedakan capaian, masalah, penyebab yang terbukti, dugaan penyebab, dan rekomendasi. Dugaan wajib diberi label “hipotesis — perlu verifikasi”.
+- Action plan wajib berbentuk tabel: tindakan, owner, deadline, output yang dapat diperiksa, dan status awal. Bila belum ada datanya, tulis [XX], jangan mengarang nama/tanggal.`,
+pitch:`MODE ANTI-SLOP: PITCH / PROPOSAL
+- Alur wajib: masalah spesifik → biaya/dampak masalah → bukti → solusi → cara kerja → bukti kelayakan → risiko dan mitigasi → keputusan yang diminta.
+- Klaim keunggulan wajib diikuti bukti, angka sumber, contoh, atau label [XX — bukti belum tersedia].
+- Dilarang menjual dengan superlatif kosong seperti “terbaik”, “revolusioner”, atau “solusi lengkap” tanpa pembanding dan bukti.`,
+education:`MODE ANTI-SLOP: EDUKASI / TRAINING
+- Alur wajib: tujuan belajar → konsep inti → contoh nyata → langkah praktik → kesalahan umum → latihan → cek pemahaman.
+- Satu konsep per slide. Istilah teknis dijelaskan dengan bahasa sederhana pada kemunculan pertama.
+- Contoh tidak boleh berupa fakta/angka karangan; bila contoh ilustratif, beri label jelas “contoh ilustratif”.`
+}[mode];
+const strictRules=strict?`
+ATURAN ANTI-SLOP KETAT — WAJIB
+BAHASA:
+- Tulis seperti manusia profesional Indonesia: spesifik, langsung, dan hemat kata.
+- Dilarang memakai frasa generik: “di era digital yang serba cepat”, “meningkatkan efisiensi dan efektivitas”, “solusi inovatif”, “mengoptimalkan kinerja”, “berbagai tantangan dan peluang”, “komitmen kami adalah”, “langkah strategis”, “sinergi”, “transformasi digital” — kecuali istilah itu memang ada di materi sumber dan dijelaskan secara konkret.
+- Dilarang judul kosong seperti “Pendahuluan”, “Pembahasan”, “Analisis”, “Kesimpulan”, atau “Terima Kasih” sebagai satu-satunya pesan slide. Judul harus menyatakan kesimpulan yang dapat diperiksa.
+- Maksimal 35 kata teks utama per slide di luar tabel/label grafik, kecuali mode isi dikunci. Bila lebih, pecah slide atau pindahkan detail ke catatan pembicara.
+- Setiap poin harus menjawab “jadi apa?” atau “buktinya apa?”. Hapus poin yang hanya terdengar bagus tetapi tidak menambah keputusan, pemahaman, atau bukti.
+
+STRUKTUR:
+- Satu slide = satu pesan utama. Bila ada dua pesan yang sama kuat, pecah menjadi dua slide.
+- Gunakan pola bukti: klaim → data/contoh → makna → implikasi/tindakan. Jangan melompat dari data ke rekomendasi tanpa menjelaskan hubungan sebab-akibatnya.
+- Jangan mengulang ringkasan eksekutif di setiap slide. Setiap slide harus menambah informasi baru.
+- Urutan slide harus terasa seperti argumen yang bergerak maju, bukan kumpulan topik.
+
+VISUAL:
+- Dilarang pola template AI: gradasi ungu-biru generik, blob dekoratif, kaca buram tanpa fungsi, ikon 3D mengkilap, emoji sebagai ikon, foto stok orang tersenyum menunjuk laptop, dan tiga kartu seragam sebagai layout bawaan.
+- Layout harus mengikuti isi: gunakan tabel untuk perbandingan, grafik untuk tren/proporsi, timeline untuk urutan waktu, diagram alur untuk proses, dan angka besar hanya untuk KPI utama.
+- Variasikan komposisi antar-slide secara terkendali, tetapi pertahankan grid, margin, font, warna, footer, dan sistem penomoran yang sama.
+- Hierarki wajib jelas dalam 3 detik: judul kesimpulan terbesar, bukti/visual kedua, detail pendukung terkecil. Sisakan ruang kosong yang cukup; jangan memenuhi slide.
+- Maksimal dua warna aksen selain warna dasar dan warna status. Warna merah/kuning/hijau hanya untuk status yang benar-benar bermakna.
+- Ikon hanya bila membantu membedakan kategori. Bila ikon tidak menambah makna, hapus.
+- Gambar harus relevan dan spesifik. Bila tidak ada gambar yang benar-benar mendukung pesan, gunakan diagram/tabel/ruang kosong, bukan gambar stok generik.
+
+DATA DAN GRAFIK:
+- Setiap grafik wajib memiliki judul kesimpulan, label sumbu/satuan, periode, sumber, dan catatan bila data belum lengkap.
+- Dilarang grafik 3D, pie chart untuk lebih dari lima kategori, sumbu yang memotong data secara menyesatkan, dan angka tanpa pembanding.
+- Tabel hanya memuat kolom yang dipakai untuk mengambil keputusan. Sorot baris/kolom yang material, bukan mewarnai seluruh tabel.
+- Angka penting wajib konsisten di judul, isi, grafik, tabel, catatan pembicara, dan audit. Bila tidak konsisten, perbaiki sebelum final.`:'';
+const qualityRules=quality?`
+QUALITY GATE ANTI-SLOP — LAKUKAN SEBELUM HASIL FINAL
+Nilai rancanganmu sendiri dari 0–100:
+- Pesan dan struktur: 25 poin.
+- Bukti, sumber, dan konsistensi angka: 25 poin.
+- Hierarki visual dan keterbacaan: 20 poin.
+- Bahasa manusia, spesifik, tidak generik: 15 poin.
+- Editable, alignment, dan kerapian teknis: 15 poin.
+Bila skor di bawah 85, revisi dulu bagian yang gagal, lalu nilai ulang. Jangan menyerahkan versi di bawah 85.
+Di akhir hasil, tampilkan tabel quality gate: kategori, skor, bukti pemeriksaan, dan perbaikan yang dilakukan. Cantumkan juga daftar [XX] yang masih harus diisi manusia.
+Periksa satu per satu: tidak ada angka karangan; tidak ada judul kosong; tidak ada slide padat; tidak ada dekorasi tanpa fungsi; semua tabel/grafik editable; semua action memiliki owner dan deadline atau [XX].`:'';
+return `${modeRules}\n${strictRules}\n${qualityRules}`.trim();
+}
 function generate(){if(!v('topic')){toast('Isi judul/topik dulu');return}
-const n=Math.max(3,Math.min(30,parseInt(v('slides'),10)||10)),ratio=v('ratio'),format=v('format'),mode=radio('materialMode'),gen=radio('generationMode');
+const n=Math.max(3,Math.min(30,parseInt(v('slides'),10)||10)),ratio=v('ratio'),format=v('format'),mode=radio('materialMode'),gen=radio('generationMode'),antiMode=radio('antiSlopMode');
 const extras=[c('notes')&&'catatan pembicara 60–90 kata per slide',c('qa')&&'10 antisipasi pertanyaan beserta jawaban berbasis data',c('audit')&&'tabel audit angka: angka, sumber, status verifikasi, dan risiko bila salah'].filter(Boolean).join('; ');
 const ratioRule=ratio==='9:16'?'Rasio vertikal 9:16 (1080×1920). Gunakan huruf sangat besar, maksimal 3 poin pendek per slide, margin aman atas-bawah untuk Story/Reels, visual utama di tengah, dan jangan menaruh teks penting di 12% area teratas/terbawah.':'Rasio 16:9 (1920×1080). Gunakan komposisi presentasi layar lebar, hierarki judul–isi–visual yang jelas, dan ruang putih cukup.';
 const formatRule=format==='PPTX editable'?'Keluaran wajib file PowerPoint .pptx yang dapat diedit: teks, tabel, dan grafik harus native/editable, bukan gambar rata.':format==='Gambar slide'?'Keluaran gambar slide terpisah untuk setiap slide, konsisten gaya dan penomorannya; sediakan juga teks final tiap slide agar mudah disalin.':format==='Canva presentation'?'Keluaran presentasi Canva dengan elemen teks dan bentuk yang dapat diedit; hindari mengunci seluruh slide menjadi satu gambar.':'Keluaran outline rinci dan naskah pembicara per slide, termasuk arahan visual dan transisi.';
-const prompt=`Bertindaklah sebagai konsultan presentasi senior, desainer slide, dan pemeriksa fakta.\n\nTUGAS\nBuat presentasi ${format} sebanyak ${n} slide, rasio ${ratio}, berjudul “${v('topic')}”.\n${formatRule}\n\nKONTEKS\n- Audiens: ${v('audience')}\n- Tujuan: ${v('goal')||'[TULIS TUJUAN]'}\n- Pesan utama: ${v('message')||'[TULIS PESAN UTAMA]'}\n- Keputusan/tindakan yang diminta: ${v('decision')||'[TULIS KEPUTUSAN]'}\n- Nada bahasa: ${v('tone')}\n\n${materialInstruction(mode)}\n\nDATA / MATERI SUMBER\n${v('data')||'Belum ada data yang diberikan.'}\n\nATURAN FAKTA — WAJIB\n1. Gunakan hanya fakta dan angka dari data/materi sumber di atas.\n2. Dilarang mengarang angka, tanggal, nama, target, realisasi, penyebab, atau kesimpulan.\n3. Data yang belum tersedia tulis [XX — perlu diisi] dan masukkan ke daftar verifikasi.\n4. Pisahkan dengan jelas: fakta, interpretasi, asumsi, dan rekomendasi.\n5. Setiap angka penting wajib menyebut sumbernya di catatan slide.\n6. Bila sumber saling bertentangan, tampilkan konfliknya dan minta verifikasi; jangan memilih diam-diam.\n\nSTRUKTUR\n- Slide 1: sampul dengan judul, subjudul, audiens, dan tanggal [XX].\n- Slide 2: ringkasan eksekutif maksimal 3 poin, kecuali mode isi dikunci mengharuskan urutan materi dipertahankan.\n- Slide berikutnya: konteks, capaian/data, masalah/risiko, analisis penyebab, pilihan solusi, rekomendasi, rencana tindak lanjut, keputusan yang diminta, penutup.\n- Sesuaikan pembagian menjadi tepat ${n} slide tanpa mengulang isi.\n- Judul setiap slide harus berupa kesimpulan, bukan sekadar topik, kecuali judul materi yang dikunci.\n- Satu slide hanya membawa satu pesan utama; maksimal 5 poin pendek.\n\nDESAIN TERKUNCI\n- Gaya: ${selected[0]} — ${selected[3]}.\n- Warna utama brand: ${v('color1')}; warna aksen: ${v('color2')}.\n- ${ratioRule}\n- Font sans-serif profesional yang sama di semua slide; kontras tinggi dan terbaca dari jarak jauh.\n- Gunakan ikon garis sederhana, tabel bersih, dan grafik yang datanya dapat diedit.\n- Hindari teks kecil, paragraf panjang, dekorasi berlebihan, dan gambar stok generik.\n- Nomor slide dan footer konsisten.\n\nKELUARAN TAMBAHAN\nSertakan ${extras||'ringkasan tindak lanjut'}.\n\n${generationInstruction(gen,n,format)}\n\nMulai sekarang. Jangan membuat angka baru.`;
+const prompt=`Bertindaklah sebagai konsultan presentasi senior, desainer slide, dan pemeriksa fakta.\n\nTUGAS\nBuat presentasi ${format} sebanyak ${n} slide, rasio ${ratio}, berjudul “${v('topic')}”.\n${formatRule}\n\nKONTEKS\n- Audiens: ${v('audience')}\n- Tujuan: ${v('goal')||'[TULIS TUJUAN]'}\n- Pesan utama: ${v('message')||'[TULIS PESAN UTAMA]'}\n- Keputusan/tindakan yang diminta: ${v('decision')||'[TULIS KEPUTUSAN]'}\n- Nada bahasa: ${v('tone')}\n\n${materialInstruction(mode)}\n\nDATA / MATERI SUMBER\n${v('data')||'Belum ada data yang diberikan.'}\n\nATURAN FAKTA — WAJIB\n1. Gunakan hanya fakta dan angka dari data/materi sumber di atas.\n2. Dilarang mengarang angka, tanggal, nama, target, realisasi, penyebab, atau kesimpulan.\n3. Data yang belum tersedia tulis [XX — perlu diisi] dan masukkan ke daftar verifikasi.\n4. Pisahkan dengan jelas: fakta, interpretasi, asumsi, dan rekomendasi.\n5. Setiap angka penting wajib menyebut sumbernya di catatan slide.\n6. Bila sumber saling bertentangan, tampilkan konfliknya dan minta verifikasi; jangan memilih diam-diam.\n\nSTRUKTUR\n- Slide 1: sampul dengan judul, subjudul, audiens, dan tanggal [XX].\n- Slide 2: ringkasan eksekutif maksimal 3 poin, kecuali mode isi dikunci mengharuskan urutan materi dipertahankan.\n- Slide berikutnya: konteks, capaian/data, masalah/risiko, analisis penyebab, pilihan solusi, rekomendasi, rencana tindak lanjut, keputusan yang diminta, penutup.\n- Sesuaikan pembagian menjadi tepat ${n} slide tanpa mengulang isi.\n- Judul setiap slide harus berupa kesimpulan, bukan sekadar topik, kecuali judul materi yang dikunci.\n- Satu slide hanya membawa satu pesan utama; maksimal 5 poin pendek.\n\n${antiSlopInstruction(antiMode,c('antiSlopStrict'),c('qualityGate'))}\n\nDESAIN TERKUNCI\n- Gaya: ${selected[0]} — ${selected[3]}.\n- Warna utama brand: ${v('color1')}; warna aksen: ${v('color2')}.\n- ${ratioRule}\n- Font sans-serif profesional yang sama di semua slide; kontras tinggi dan terbaca dari jarak jauh.\n- Gunakan ikon garis sederhana, tabel bersih, dan grafik yang datanya dapat diedit.\n- Hindari teks kecil, paragraf panjang, dekorasi berlebihan, dan gambar stok generik.\n- Nomor slide dan footer konsisten.\n\nKELUARAN TAMBAHAN\nSertakan ${extras||'ringkasan tindak lanjut'}.\n\n${generationInstruction(gen,n,format)}\n\nMulai sekarang. Jangan membuat angka baru.`;
 $('output').textContent=prompt;
-const modeLabel={brief:'Dari brief',locked:'Isi dikunci',tidy:'Rapikan'}[mode],genLabel=gen==='one'?'Satu per satu':'Sekaligus';
-$('meta').innerHTML=[`${n} slide`,ratio,format,modeLabel,genLabel,selected[0],`${prompt.length.toLocaleString('id-ID')} karakter`].map(x=>`<span class="pill">${x}</span>`).join('');
-try{localStorage.setItem('slidesiap-v2-prompt',prompt)}catch(e){}}
+const modeLabel={brief:'Dari brief',locked:'Isi dikunci',tidy:'Rapikan'}[mode],genLabel=gen==='one'?'Satu per satu':'Sekaligus',antiLabel={report:'Anti-slop report',pitch:'Anti-slop pitch',education:'Anti-slop edukasi'}[antiMode];
+$('meta').innerHTML=[`${n} slide`,ratio,format,modeLabel,antiLabel,genLabel,selected[0],`${prompt.length.toLocaleString('id-ID')} karakter`].map(x=>`<span class="pill">${x}</span>`).join('');
+try{localStorage.setItem('slidesiap-v2-1-anti-slop-prompt',prompt)}catch(e){}}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._timer);e._timer=setTimeout(()=>e.style.display='none',2600)}
 async function copyPrompt(){try{await navigator.clipboard.writeText($('output').textContent);toast('Prompt tersalin')}catch(e){toast('Gagal menyalin otomatis — blok teks prompt lalu salin manual')}}
-function downloadPrompt(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('output').textContent],{type:'text/plain;charset=utf-8'}));a.download='prompt-slidesiap-ai-2.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadPrompt(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('output').textContent],{type:'text/plain;charset=utf-8'}));a.download='prompt-slidesiap-ai-2-1-anti-slop.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function sample(){$('topic').value='Evaluasi Dashboard Kinerja UPT Bengkulu';$('goal').value='Menjelaskan capaian dashboard, kualitas data, kendala integrasi, dan keputusan pengembangan berikutnya.';$('data').value='Contoh data: 34 dari 35 indikator berstatus BAIK; NKO Desember 102,20 dengan capping 110%. Angka lain belum diberikan.';$('message').value='Dashboard sudah membantu pemantauan, tetapi kualitas dan ketepatan pembaruan data menentukan kepercayaan manajemen.';$('decision').value='Setujui prioritas perbaikan data dan penanggung jawab tiap indikator';generate();toast('Contoh PLN dimuat')}
 function clearForm(){['topic','goal','data','message','decision'].forEach(id=>$(id).value='');lastExtract='';setFileStatus('');$('output').textContent='Isi judul/topik untuk membuat prompt.';$('meta').innerHTML='';toast('Form dibersihkan')}
 function setFileStatus(html,isError=false){const e=$('fileStatus');e.innerHTML=html;e.className='file-status'+(html?' show':'')+(isError?' error':'')}
@@ -225,7 +304,7 @@ const dz=$('dropZone');['dragenter','dragover'].forEach(ev=>dz.addEventListener(
 document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id!=='fileInput')e.addEventListener('input',generate)});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.add('show');$('installHint').textContent='Browser mendukung pemasangan. Klik tombol “Pasang aplikasi” di bagian atas untuk menambahkan SlideSiap ke layar utama.'});
 $('installBtn').addEventListener('click',async()=>{if(!deferredInstall){toast('Gunakan menu browser → Pasang aplikasi / Tambahkan ke layar utama');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.remove('show')});
-window.addEventListener('appinstalled',()=>{toast('SlideSiap AI 2.0 berhasil dipasang');$('installBtn').classList.remove('show')});
+window.addEventListener('appinstalled',()=>{toast('SlideSiap AI 2.1 berhasil dipasang');$('installBtn').classList.remove('show')});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 generate();
 </script>

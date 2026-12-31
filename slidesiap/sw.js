@@ -1,4 +1,4 @@
-const CACHE_NAME = 'slidesiap-ai-v2-0-0';
+const CACHE_NAME = 'slidesiap-ai-v2-1-0-anti-slop';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './vendor/mammoth.browser.min.js', './vendor/xlsx.full.min.js', './vendor/jszip.min.js', './vendor/pdf.min.js', './vendor/pdf.worker.min.js'];
 
 self.addEventListener('install', event => {
